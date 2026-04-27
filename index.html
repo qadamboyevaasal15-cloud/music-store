@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicZone - Musiqa Asboblar Do'koni</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <span><i class="fas fa-phone"></i> +998 90 123-45-67</span>
+                <span><i class="fas fa-envelope"></i> info@musiczone.uz</span>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><i class="fas fa-music"></i> Music<span>Zone</span></h1>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Musiqa asbobi qidirish...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="nav-actions">
+                    <div class="wishlist" onclick="toggleWishlist()">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </div>
+                    <div class="cart" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cartCount">0</span>
+                    </div>
+                    <div class="user">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="category-bar">
+            <div class="container">
+                <ul class="category-menu">
+                    <li><a href="#" class="active" onclick="filterProducts('all')">Hammasi</a></li>
+                    <li><a href="#" onclick="filterProducts('guitar')">Gitaralar</a></li>
+                    <li><a href="#" onclick="filterProducts('piano')">Klavierlar</a></li>
+                    <li><a href="#" onclick="filterProducts('drum')">Barabanlar</a></li>
+                    <li><a href="#" onclick="filterProducts('mic')">Mikrofonlar</a></li>
+                    <li><a href="#" onclick="filterProducts('headphone')">Quloqchinlar</a></li>
+                    <li><a href="#" onclick="filterProducts('accessory')">Aksessuarlar</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Musiqa - Hayotning Ehsoni</h1>
+            <p>Eng yuqori sifatli musiqa asboblari va uskunalari. Professional va sevuvchilar uchun.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-primary">Katalogni ko'rish</a>
+                <a href="#brands" class="btn-secondary">Brendlar</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="number">500+</span>
+                <span class="label">Mahsulotlar</span>
+            </div>
+            <div class="stat-item">
+                <span class="number">50+</span>
+                <span class="label">Brendlar</span>
+            </div>
+            <div class="stat-item">
+                <span class="number">10K+</span>
+                <span class="label">Mamnun Mijozlar</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Bepul Yetkazib Berish</h3>
+                <p>200,000 so'mdan</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>1 Yil Kafolat</h3>
+                <p>Barcha mahsulotlarga</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-undo"></i>
+                <h3>30 Kun Qaytarish</h3>
+                <p>Savdodan so'ng</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-headset"></i>
+                <h3>24/7 Qo'llab</h3>
+                <p>Texnik yordam</p>
+            </div>
+        </section>
+
+        <section class="products" id="products">
+            <h2 class="section-title">🔥 Mashhur Mahsulotlar</h2>
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <section class="brands" id="brands">
+            <h2 class="section-title">🏷️ Brendlar</h2>
+            <div class="brand-grid" id="brandGrid"></div>
+        </section>
+
+        <section class="new-arrivals">
+            <h2 class="section-title">🆕 Yangi Kelganlar</h2>
+            <div class="product-grid" id="newProductGrid"></div>
+        </section>
+    </main>
+
+    <section class="newsletter">
+        <div class="container">
+            <h2>Yangiliklardan Xabardor Bo'ling</h2>
+            <p>Eng so'nggi mahsulotlar va maxsus takliflar</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Emailingizni kiriting" required>
+                <button type="submit" class="btn-primary">Obuna Bo'lish</button>
+            </form>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="sidebar-header">
+            <h3>🛒 Savat</h3>
+            <button onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="sidebar-body" id="cartItems">
+            <p class="empty">Savat hozircha bo'sh</p>
+        </div>
+        <div class="sidebar-footer">
+            <div class="total">
+                <span>Jami:</span>
+                <span id="cartTotal">0 so'm</span>
+            </div>
+            <button class="btn-primary checkout-btn" onclick="checkout()">Buyurtma Berish</button>
+        </div>
+    </div>
+
+    <div class="wishlist-sidebar" id="wishlistSidebar">
+        <div class="sidebar-header">
+            <h3>❤️ Sevimlilar</h3>
+            <button onclick="toggleWishlist()">&times;</button>
+        </div>
+        <div class="sidebar-body" id="wishlistItems">
+            <p class="empty">Sevimlilar ro'yxati bo'sh</p>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-music"></i> Music<span>Zone</span></h3>
+                    <p>Eng yaxshi musiqa asboblari va uskunalari. Professional va sevuvchilar uchun eng sifatli tanlov.</p>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Toshkent, Amir Temur ko'chasi 15</p>
+                        <p><i class="fas fa-phone"></i> +998 90 123-45-67</p>
+                        <p><i class="fas fa-envelope"></i> info@musiczone.uz</p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Bo'limlar</h4>
+                    <a href="#">Gitaralar</a>
+                    <a href="#">Klavierlar</a>
+                    <a href="#">Barabanlar</a>
+                    <a href="#">Mikrofonlar</a>
+                    <a href="#">Quloqchinlar</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Ma'lumot</h4>
+                    <a href="#">Biz haqimizda</a>
+                    <a href="#">Yetkazib berish</a>
+                    <a href="#">To'lov usullari</a>
+                    <a href="#">Kafolat</a>
+                    <a href="#">Qaytarish</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Ijtimoiy Tarmoqlar</h4>
+                    <div class="social">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 MusicZone. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
